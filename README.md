@@ -46,7 +46,8 @@ removed once the story is complete.
 the three roles, a story end to end, the checks, the verdict and the catalogue.
 [docs/heldout-atlas.html](docs/heldout-atlas.html) is the interactive atlas: one reading path each for leadership,
 users and developers, from the outcome down to the code, and a 3D journey of every hand-off from a request to the
-verdict in Jira. Git hosts show HTML as source, so open them from a clone (or a Pages site) in a browser.
+verdict in Jira. [docs/leadership-pitch.html](docs/leadership-pitch.html) is the case for leadership in four slides,
+with speaker notes. Git hosts show HTML as source, so open them from a clone (or a Pages site) in a browser.
 
 ## Adopt it in another project (about 1 minute)
 

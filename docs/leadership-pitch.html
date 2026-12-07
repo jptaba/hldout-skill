@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Held-out evaluator — the value for leadership</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<style>
+:root {
+  --ink: #14213D;
+  --paper: #F7F6F1;
+  --card: #FFFFFF;
+  --body: #4A5568;
+  --accent: #B4501A;
+  --accent-soft: #F4B183;
+  --line: #DEDBD0;
+  --on-ink: #C9D3E6;
+}
+
+/* The page: each 1920x1080 slide is scaled to the window's width, its speaker notes under it. */
+* { box-sizing: border-box; }
+body { margin: 0; padding: 32px 24px 64px; background: #E6E3DA; font-family: 'Inter', Arial, sans-serif; }
+.frame { max-width: 1600px; margin: 0 auto 40px; }
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; box-shadow: 0 4px 24px rgba(20, 33, 61, 0.12); }
+.stage > section { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform-origin: 0 0; transform: scale(var(--s, 0.5)); }
+.notes { margin: 14px 4px 0; font-size: 15px; line-height: 1.55; color: var(--body); }
+.notes b { color: var(--ink); }
+@media print {
+  body { padding: 0; background: none; }
+  .frame { max-width: none; margin: 0; page-break-after: always; }
+  .stage { border-radius: 0; box-shadow: none; }
+  .notes { display: none; }
+  @page { size: 1920px 1080px; margin: 0; }
+}
+
+/* The slides */
+section {
+  padding: 128px 128px 160px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+section h1, section h2, section h3, section p { font-weight: inherit; }
+
+.eyebrow { margin: 0 0 14px; font-size: 24px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.headline { margin: 0 0 36px; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 56px; font-weight: 700; line-height: 1.1; color: var(--ink); width: 1500px; }
+.headline .em { color: var(--accent); }
+
+.main { display: flex; gap: 40px; align-items: stretch; }
+.gap-panel { width: 460px; flex: none; background: var(--ink); border-radius: 20px; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; }
+.gap-panel .label { margin: 0 0 16px; font-size: 24px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-soft); }
+.gap-panel .quote { margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 500; line-height: 1.3; color: var(--paper); }
+.gap-panel .so { margin: 0; font-size: 24px; line-height: 1.4; color: var(--on-ink); }
+
+.proofs { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.proof { background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 26px 30px; }
+.proof h3 { margin: 0 0 8px; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 30px; font-weight: 700; color: var(--ink); }
+.proof .n { color: var(--accent); }
+.proof p { margin: 0; font-size: 24px; line-height: 1.35; color: var(--body); }
+
+.metric { margin-top: 28px; display: flex; align-items: center; gap: 32px; border-top: 2px solid var(--line); padding-top: 20px; }
+.metric .big { margin: 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1; color: var(--accent); flex: none; }
+.metric .what { margin: 0; font-size: 24px; line-height: 1.35; color: var(--ink); }
+.metric .what b { font-weight: 600; }
+.ask .label { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); flex: none; }
+
+.source { position: absolute; left: 128px; bottom: 64px; width: 1664px; margin: 0; font-size: 24px; color: var(--body); }
+
+.flow-block { margin-bottom: 36px; }
+.row-label { margin: 0 0 14px; font-size: 24px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--body); }
+.row-label.good { color: var(--accent); }
+.flow { display: flex; align-items: stretch; gap: 16px; }
+.step { flex: 1; background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 22px 24px; }
+.step h3 { margin: 0 0 6px; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 30px; font-weight: 700; color: var(--ink); }
+.step p { margin: 0; font-size: 24px; line-height: 1.35; color: var(--body); }
+.step.bad { background: #FBEDE4; border-color: #E9B89A; }
+.step.bad h3 { color: #8A3A10; }
+.step.win { background: var(--ink); border-color: var(--ink); }
+.step.win h3 { color: var(--paper); }
+.step.win p { color: var(--on-ink); }
+.arrow { margin: 0; align-self: center; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; color: var(--body); flex: none; }
+.closing { margin: 8px 0 0; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 500; line-height: 1.3; color: var(--ink); width: 1500px; }
+
+section.dark { background: var(--ink); color: var(--paper); }
+section.dark .eyebrow { color: var(--accent-soft); }
+section.dark .headline { color: var(--paper); }
+section.dark .headline .em { color: var(--accent-soft); }
+section.dark .source { color: var(--on-ink); }
+.measures { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.measure { background: #1E2D4F; border-radius: 20px; padding: 32px 34px; }
+.measure .num { margin: 0 0 12px; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 64px; font-weight: 700; line-height: 1; color: var(--accent-soft); }
+.measure h3 { margin: 0 0 10px; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 700; line-height: 1.2; color: var(--paper); }
+.measure p { margin: 0; font-size: 24px; line-height: 1.4; color: var(--on-ink); }
+.needs { margin-top: 40px; border-top: 2px solid #34446A; padding-top: 24px; display: flex; gap: 32px; align-items: baseline; }
+.needs .label { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-soft); flex: none; }
+.needs .what { margin: 0; font-size: 28px; line-height: 1.4; color: var(--paper); }
+</style>
+</head>
+<body>
+
+<div class="frame">
+<div class="stage">
+<section>
+<p class="eyebrow">Held‑out evaluator · The case in one page</p>
+<h1 class="headline">Let AI build faster, <span class="em">without letting it mark its own work.</span></h1>
+<div class="main">
+<div class="gap-panel">
+<div>
+<p class="label">The new risk</p>
+<p class="quote">When one reading of a story produces both the code and its tests, wrong code passes its own wrong tests.</p>
+</div>
+<p class="so">AI raises how much ships each week. The check has to keep up, without sharing its blind spots.</p>
+</div>
+<div class="proofs">
+<div class="proof"><h3><span class="n">1</span> An independent check</h3><p>Reads only the requirement, never the code or its tests, and can’t be adjusted to fit what was built.</p></div>
+<div class="proof"><h3><span class="n">2</span> Acceptance without debate</h3><p>Vendors and teams are judged line by line against the agreed story, with evidence for every failure.</p></div>
+<div class="proof"><h3><span class="n">3</span> Audit evidence for free</h3><p>Requirement, test, result and evidence, traced for every story and protected against later changes.</p></div>
+<div class="proof"><h3><span class="n">4</span> Better stories upstream</h3><p>Vague or wrong acceptance criteria show up as gaps before they turn into rework.</p></div>
+</div>
+</div>
+<div class="metric ask">
+<p class="label">The ask</p>
+<p class="what"><b>A 4–6 week pilot on real stories</b>, beside today’s process, that reports what it caught, which stories it flagged, and what each story cost.</p>
+</div>
+</section>
+</div>
+<p class="notes"><b>Speaker notes.</b> Open with the risk, not the tool: AI is writing more of our code and often its tests too. When both come from the same reading of a story, a misreading passes its own tests. Held-out evaluation is the independent check: it works only from the requirement and is mechanically prevented from adjusting its expectations to what was built. The four benefits: independence for AI-built code; objective acceptance of vendor and team deliveries; traceability evidence produced with every story; and early warning about unclear stories. Close on the pilot: we are asking for evidence from our own stories, not belief.</p>
+</div>
+
+<div class="frame">
+<div class="stage">
+<section>
+<p class="eyebrow">Why now</p>
+<h2 class="headline">When the code and its tests come from the same reading, <span class="em">green proves nothing.</span></h2>
+<div class="flow-block">
+<p class="row-label">Today, with AI writing code and tests</p>
+<div class="flow">
+<div class="step"><h3>The story</h3><p>Its acceptance criteria</p></div>
+<p class="arrow">→</p>
+<div class="step"><h3>One reading</h3><p>By an AI agent or a developer</p></div>
+<p class="arrow">→</p>
+<div class="step"><h3>Code and tests</h3><p>Both written from that reading</p></div>
+<p class="arrow">→</p>
+<div class="step bad"><h3>All green</h3><p>Even when the reading was wrong</p></div>
+</div>
+</div>
+<div class="flow-block">
+<p class="row-label good">With held‑out evaluation</p>
+<div class="flow">
+<div class="step"><h3>The story</h3><p>The only source of truth</p></div>
+<p class="arrow">→</p>
+<div class="step"><h3>Its own reading</h3><p>Every expected value cites a story line</p></div>
+<p class="arrow">→</p>
+<div class="step"><h3>Frozen tests</h3><p>Locked before the app is seen</p></div>
+<p class="arrow">→</p>
+<div class="step win"><h3>Real findings</h3><p>Where the app differs, the story wins</p></div>
+</div>
+</div>
+<p class="closing">The faster AI ships, the more it matters that something checks it against what we asked for, not against itself.</p>
+</section>
+</div>
+<p class="notes"><b>Speaker notes.</b> This is the core of the pitch. In the top row, a misunderstanding of the story goes into the code and into the tests at the same time, so the tests pass. That isn’t a tester failing; it’s structural. In the bottom row, the evaluator never sees the code or its tests. It builds its own reading of the story, has it reviewed independently, and freezes the expectations before touching the application. A difference between the app and the story then shows up as a finding instead of being absorbed.</p>
+</div>
+
+<div class="frame">
+<div class="stage">
+<section class="dark">
+<p class="eyebrow">The ask</p>
+<h2 class="headline">A 4–6 week pilot that produces <span class="em">our own numbers.</span></h2>
+<div class="measures">
+<div class="measure"><p class="num">1</p><h3>Defects that passed QA</h3><p>Each one comes with a reproduction and evidence, so it can’t be argued away.</p></div>
+<div class="measure"><p class="num">2</p><h3>Stories flagged as unclear or wrong</h3><p>Caught before they reach production, where they’d turn into rework.</p></div>
+<div class="measure"><p class="num">3</p><h3>Cost and time per story</h3><p>Measured against the effort of today’s manual acceptance.</p></div>
+</div>
+<div class="needs">
+<p class="label">What it needs</p>
+<p class="what">One team, its Jira stories and a test environment. It runs beside today’s process and changes nothing in it.</p>
+</div>
+<p class="source">So far: 8 of 8 seeded defects found on 3 benchmark stories, one run each. A proof of concept, which this pilot would turn into evidence.</p>
+</section>
+</div>
+<p class="notes"><b>Speaker notes.</b> We are not asking leadership to believe the tool works; we are asking for a few weeks to find out on our own stories. Success criteria to agree up front: at least one real defect that passed normal QA, shown with its reproduction; a list of stories that needed clarifying; and a cost per story we can compare with manual acceptance. In the recorded benchmark runs, one story cost roughly 15 to 41 dollars and 30 to 70 minutes of agent time. Even one escaped defect caught with evidence is the strongest result we can bring back.</p>
+</div>
+
+<div class="frame">
+<div class="stage">
+<section>
+<p class="eyebrow">Appendix · How the verdict earns trust</p>
+<h2 class="headline">QA tells you it followed the acceptance criteria. <span class="em">Held‑out proves it, and anyone can check the proof.</span></h2>
+<div class="main">
+<div class="gap-panel">
+<div>
+<p class="label">The gap today</p>
+<p class="quote">A green test report looks the same whether the app was tested against the story or against itself.</p>
+</div>
+<p class="so">From the output alone, nobody can tell which. Sign-off rests on trust.</p>
+</div>
+<div class="proofs">
+<div class="proof"><h3><span class="n">1</span> Every expectation is sourced</h3><p>Each expected result cites the story line it came from. A value with no source is refused.</p></div>
+<div class="proof"><h3><span class="n">2</span> Locked before testing</h3><p>Expectations are frozen before the app is touched. Any later change is caught automatically.</p></div>
+<div class="proof"><h3><span class="n">3</span> Every bug is proven</h3><p>Reproduced outside the test, then verified again. What can’t be proven stays “needs investigation”.</p></div>
+<div class="proof"><h3><span class="n">4</span> A person decides</h3><p>The verdict goes to Jira with evidence and a decision box per finding. Nothing is closed for you.</p></div>
+</div>
+</div>
+<div class="metric">
+<p class="big">8 of 8</p>
+<p class="what">seeded defects found across 3 benchmark stories, scored against a hidden answer key, with no false alarms. It also flagged one place where the story itself was wrong.</p>
+</div>
+<p class="source">Source: held-out evaluator benchmark, baseline runs on 3 demo stories. One run per story, so this is a first measurement, not a rate.</p>
+</section>
+</div>
+<p class="notes"><b>Speaker notes.</b> For anyone who asks how it works. Live demo option: change one expected value after the freeze and show the integrity check flag the verdict. Caveats if asked: the benchmark figures are a small sample (one run per story, no comparison against human QA yet). It complements UAT: it checks the written requirement, not whether the business is happy.</p>
+</div>
+
+<script>
+  // Scale each 1920px slide to the width its frame has on this screen.
+  const fit = () => document.querySelectorAll('.stage').forEach((s) => s.style.setProperty('--s', s.clientWidth / 1920));
+  addEventListener('resize', fit);
+  fit();
+</script>
+</body>
+</html>
